@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fgverify"
+version = "1.0.0"
+description = "Verified formal model of FortiGate IPv4 policies, exact anomaly detection and experiment tooling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+]
+
+[project.optional-dependencies]
+arabic = ["arabic-reshaper>=3.0", "python-bidi>=0.4"]
+test = ["pytest>=7"]
+
+[project.scripts]
+fgverify = "fgverify.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["fgverify*"]
+
+[tool.setuptools.package-data]
+"fgverify.gui" = ["static/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
