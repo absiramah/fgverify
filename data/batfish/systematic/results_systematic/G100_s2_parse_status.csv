@@ -1,0 +1,2 @@
+File_Name,Status,File_Format,Nodes
+configs/G100_s2.cfg,PASSED,FORTIOS,['g100_s2']

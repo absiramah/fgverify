@@ -13,7 +13,8 @@ interface could never match on the device and would not be tested):
                           198.51.100.0/24, 203.0.113.0/25
     LAN  (interfaces[1])  10.10.0.0/16, interface address 10.10.0.1/16
     DMZ  (interfaces[2])  172.20.0.0/16, interface address 172.20.0.1/16
-    zone fgv-zone = LAN + DMZ
+    zone fgv-zone = DMZ only; every rule on the DMZ side names the zone, because FortiOS
+    does not let a policy name an interface that belongs to a zone
 """
 from __future__ import annotations
 
@@ -48,7 +49,7 @@ def build(interfaces: Sequence[str] = ("port1", "port2", "port3"), seed: int = 3
             a("#   " + line)
 
     a("config system zone")
-    a(f'    edit "fgv-zone"\n        set interface "{lan}" "{dmz}"\n    next')
+    a(f'    edit "fgv-zone"\n        set interface "{dmz}"\n    next')
     a("end")
 
     a("config firewall address")
@@ -101,8 +102,8 @@ def build(interfaces: Sequence[str] = ("port1", "port2", "port3"), seed: int = 3
     # exactly modelled features
     a(pol("subnet-web", lan, wan, '"fgv-net0"', '"fgv-ext-a"', '"fgv-tcp-web"', "accept"))
     a(pol("range-dns", lan, wan, '"fgv-range1"', '"all"', '"fgv-udp-dns"', "deny"))
-    a(pol("nested-group", wan, "fgv-zone", '"all"', '"fgv-g3"', '"fgv-sg1"', "accept"))
-    a(pol("zone-icmp", "fgv-zone", wan, '"fgv-net2" "fgv-dmz-a"', '"all"', '"fgv-icmp-echo"', "accept"))
+    a(pol("nested-group", wan, lan, '"all"', '"fgv-g3"', '"fgv-sg1"', "accept"))
+    a(pol("zone-icmp", "fgv-zone", wan, '"fgv-dmz-b" "fgv-dmz-a"', '"all"', '"fgv-icmp-echo"', "accept"))
     a(pol("icmp-code", wan, dmz, '"fgv-gext"', '"fgv-dmz-b"', '"fgv-icmp-unreach"', "deny"))
     a(pol("tcpudp", dmz, lan, '"fgv-dmz-range"', '"fgv-range2"', '"fgv-tcpudp"', "accept"))
     a(pol("disabled", lan, wan, '"all"', '"all"', '"ALL"', "accept", "        set status disable\n"))
@@ -119,7 +120,7 @@ def build(interfaces: Sequence[str] = ("port1", "port2", "port3"), seed: int = 3
         lan: ['"fgv-net%d"' % k for k in range(8)] + ['"fgv-range1"', '"fgv-range2"', '"fgv-g1"', '"fgv-g2"', '"fgv-g3"'],
         dmz: ['"fgv-dmz-a"', '"fgv-dmz-b"', '"fgv-dmz-range"', '"fgv-gdmz"'],
     }
-    side["fgv-zone"] = side[lan] + side[dmz]
+    side["fgv-zone"] = side[dmz]
     svcs = ['"fgv-tcp-web"', '"fgv-udp-dns"', '"fgv-tcpudp"', '"fgv-icmp-echo"', '"fgv-sg1"', '"ALL_TCP"', '"ALL"']
     pairs = [(lan, wan), (dmz, wan), (wan, lan), (wan, dmz), (lan, dmz), (dmz, lan),
              ("fgv-zone", wan), (wan, "fgv-zone")]
@@ -135,4 +136,10 @@ def build(interfaces: Sequence[str] = ("port1", "port2", "port3"), seed: int = 3
         a("end")
     else:
         a("# No --gateway given: the WAN side needs a default route (config router static).")
-    return "\n".join(L) + "\n"
+    out = []
+    for line in "\n".join(L).splitlines():
+        st = line.strip()
+        if st.startswith(("set srcintf", "set dstintf")):
+            line = line.replace(f'"{dmz}"', '"fgv-zone"')
+        out.append(line)
+    return "\n".join(out) + "\n"

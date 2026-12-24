@@ -1,0 +1,19 @@
+{
+ "platform": "FortiGate-VM64-AZURE v7.4.14 build2949",
+ "config": "P1 (36 rules, wan->port1, lan1/lan2 VLANs on port2)",
+ "probes_generated": 10000,
+ "seed": 7,
+ "excluded_azure_vnet_or_own": 300,
+ "probes": 9700,
+ "answered": 9700,
+ "exact": 8644,
+ "exact_agree": 8644,
+ "exact_ci95_low_wilson": 0.9995557898581326,
+ "opaque": 1056,
+ "opaque_decision_agree": 1050,
+ "opaque_id_agree": 965,
+ "within_bounds": 9700,
+ "all_ci95_low_wilson": 0.9996041300862578,
+ "vip_feature_probes": 0,
+ "answers_sha256_12": "b51c218efcec"
+}

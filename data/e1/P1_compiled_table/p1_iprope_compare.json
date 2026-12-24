@@ -1,0 +1,326 @@
+[
+ {
+  "pid": "1",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9001",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9002",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9003",
+  "kind": "exact",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9004",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9005",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9006",
+  "kind": "exact",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9008",
+  "kind": "opaque:fqdn",
+  "action_ok": true,
+  "equal_outside_vip": null,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": true
+ },
+ {
+  "pid": "9009",
+  "kind": "opaque:schedule",
+  "action_ok": true,
+  "equal_outside_vip": null,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": true
+ },
+ {
+  "pid": "9010",
+  "kind": "opaque:dstaddr-negate",
+  "action_ok": true,
+  "equal_outside_vip": null,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": true
+ },
+ {
+  "pid": "9011",
+  "kind": "opaque:vip",
+  "action_ok": true,
+  "equal_outside_vip": null,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": true
+ },
+ {
+  "pid": "9012",
+  "kind": "opaque:source-port",
+  "action_ok": true,
+  "equal_outside_vip": null,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": true
+ },
+ {
+  "pid": "9013",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9014",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9015",
+  "kind": "exact",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9016",
+  "kind": "exact",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9017",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9018",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9019",
+  "kind": "exact",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9020",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9021",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9022",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9023",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9024",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9025",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9026",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9027",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9028",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9029",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9030",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9031",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9032",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9033",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9034",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9035",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ },
+ {
+  "pid": "9036",
+  "kind": "exact outside VIP",
+  "action_ok": true,
+  "equal_outside_vip": true,
+  "inner_subset_dev": true,
+  "dev_subset_outer": true,
+  "inner_empty": false
+ }
+]

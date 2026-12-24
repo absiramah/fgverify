@@ -1,0 +1,8 @@
+probe_id,kind,target_rule,srcintf,dstintf,src,dst,protocol,dport,icmptype,icmpcode,sport,model_decision,model_policy,certain,deciding_exact,features,n_matching,device_policy,device_decision,agree,id_agree,cause
+739,edge-in,15,IT,wan,10.10.40.160,192.168.2.0,1,0,8,27,40739,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+740,edge-in,15,IT,wan,10.10.40.160,192.168.2.255,1,0,8,27,40740,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+750,edge-in,15,IT,wan,10.10.40.251,192.168.2.0,6,80,0,0,40750,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+751,edge-in,15,IT,wan,10.10.40.251,192.168.2.255,6,80,0,0,40751,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+759,edge-in,15,IT,wan,10.10.40.73,192.168.2.0,6,443,0,0,40759,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+760,edge-in,15,IT,wan,10.10.40.73,192.168.2.255,6,443,0,0,40760,accept,15,True,True,icmp;service-group;snat;subnet;tcp,3,0,deny,False,False,
+3442,random,,MOBILE,wan,10.10.70.167,192.168.2.0,17,53,0,0,43442,deny,1,True,True,ip-protocol;subnet,3,0,deny,True,False,

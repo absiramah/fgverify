@@ -7,6 +7,8 @@ labels, and the tooling for the two experiments of the paper:
 * **E1**: validating the model against a FortiGate 30G and a FortiGate-VM, plus a live-traffic check.
 * **E2**: comparing exact detection by effective regions with pairwise detection and with an atomic-predicate baseline.
 
+Raw experiment data for every number in the paper (sanitized): [`data/README.md`](data/README.md).
+
 Arabic guide: [`docs/GUIDE_AR.md`](docs/GUIDE_AR.md). Step-by-step experiment protocol: [`docs/PROTOCOL.md`](docs/PROTOCOL.md).
 
 ---
@@ -177,39 +179,3 @@ tests/                pytest suite
 examples/             sample configuration, E1 test policy
 docs/                 Arabic guide, experiment protocol
 ```
-
-## Revision notes (second review)
-
-* **Timing repetitions.** Every (size, seed, method) is run `--repeats` times (default 5), each in a
-  fresh process; the CSV keeps the median time, the min/max over repetitions and the maximum peak memory.
-  Labels must be identical across repetitions, otherwise the run is flagged.
-* **Effect size.** `e2-table` prints, per size, the mean paired recall difference, its bootstrap CI,
-  the exact Wilcoxon p-value and the matched-pairs rank-biserial correlation, with all 30 differences.
-  Unresolved rules and rules whose type is undecided carry no label, so they count as false negatives.
-* **Generator characteristics.** Each `*_truth.json` holds `gen_stats` (overlap with earlier rules,
-  prefix-length distribution, address/service-group use, opaque share, groups by anomaly type, control
-  groups); `e2-table` prints them per size.
-* **E1 Table V** now reports `agreed / probes` counts; a Clopper–Pearson interval is given only for the
-  random-probe stratum. A new row counts *order-sensitive* probes (flows matched by two or more enabled rules).
-
-## Revision notes (third review)
-
-- `fgverify reproduce-e2 --out results/e2_reproduce` reproduces all of E2 in one command: the
-  enumeration check (reduced policies and their enumerated labels saved under `enumcheck/`),
-  the timed grid, the traced-memory pass (seeds 42–51), `table2.md` and both figures. Menu option 15.
-- `enumcheck --save-dir DIR` writes each reduced policy (universe, inner and outer boxes per rule)
-  and the labels found by enumeration as JSON, so the check can be repeated by another tool.
-- `e2-run --group-fraction 0 --overlap 0.8` is the overlap scenario: no covering groups are injected,
-  so every collectively covered rule arises from random overlap. `e2-table` then reports the number
-  found by exact detection over all rules and the number missed by pairwise detection. Menu option 14.
-- `config system settings` with `central-nat enable` or `consolidated-firewall-mode enable` makes every
-  rule opaque (empty inner set; reasons `central-nat`, `consolidated-mode`), because the model does not
-  represent central NAT tables or consolidated IPv4/IPv6 policies.
-- ZTNA tags, `ztna-status enable`, device, MAC-vendor and FSSO-group conditions are treated as identity
-  conditions (opaque, conjunctive: empty inner set).
-
-## Revision notes (fourth review)
-
-- `fgverify e2-downward` (menu option 16) regenerates the E2 policies and reports the causes of the downward
-  redundancies missed by pairwise detection, a pairwise variant with the implicit deny as a final rule, pooled
-  counts, and the opaque and undecided rules excluded from the exact-detector agreement.

@@ -145,5 +145,8 @@ def detect(policy: Policy, limit: int = DEFAULT_LIMIT) -> DetectionResult:
             for b in r.inner:
                 cov.add(b, k)
             res.note = "opaque: " + ",".join(r.opaque_reasons)
+        if "ipv6" in getattr(r, "features", []):
+            # the IPv6 part of a mixed policy is not modeled: report, but do not recommend removal
+            res.note = (res.note + "; " if res.note else "") + "carries IPv6 addresses: removal not recommended"
         results.append(finalise(res))
     return DetectionResult(method="effective", rules=results, peak_boxes=peak)

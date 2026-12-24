@@ -1,0 +1,142 @@
+[
+ {
+  "name": "G100_s1",
+  "n_rules": 100,
+  "seed": 1,
+  "collective_true": 4,
+  "sha12": "352e059571ae"
+ },
+ {
+  "name": "G100_s2",
+  "n_rules": 100,
+  "seed": 2,
+  "collective_true": 7,
+  "sha12": "1aa960292164"
+ },
+ {
+  "name": "G100_s3",
+  "n_rules": 100,
+  "seed": 3,
+  "collective_true": 7,
+  "sha12": "baab5889eee2"
+ },
+ {
+  "name": "G100_s4",
+  "n_rules": 100,
+  "seed": 4,
+  "collective_true": 7,
+  "sha12": "bd1792e98ec9"
+ },
+ {
+  "name": "G500_s1",
+  "n_rules": 500,
+  "seed": 1,
+  "collective_true": 21,
+  "sha12": "e1cec18233fa"
+ },
+ {
+  "name": "G500_s2",
+  "n_rules": 500,
+  "seed": 2,
+  "collective_true": 34,
+  "sha12": "2aea9b098dbb"
+ },
+ {
+  "name": "G500_s3",
+  "n_rules": 500,
+  "seed": 3,
+  "collective_true": 27,
+  "sha12": "cf72016c50fc"
+ },
+ {
+  "name": "G500_s4",
+  "n_rules": 500,
+  "seed": 4,
+  "collective_true": 31,
+  "sha12": "67e854cbe254"
+ },
+ {
+  "name": "G1000_s1",
+  "n_rules": 1000,
+  "seed": 1,
+  "collective_true": 58,
+  "sha12": "276e0d9238a0"
+ },
+ {
+  "name": "G1000_s2",
+  "n_rules": 1000,
+  "seed": 2,
+  "collective_true": 64,
+  "sha12": "c929b1fb246c"
+ },
+ {
+  "name": "G1000_s3",
+  "n_rules": 1000,
+  "seed": 3,
+  "collective_true": 53,
+  "sha12": "f0c1848e58ad"
+ },
+ {
+  "name": "G1000_s4",
+  "n_rules": 1000,
+  "seed": 4,
+  "collective_true": 54,
+  "sha12": "4879c3f24caf"
+ },
+ {
+  "name": "G2000_s1",
+  "n_rules": 2000,
+  "seed": 1,
+  "collective_true": 123,
+  "sha12": "cdc6edb9b0be"
+ },
+ {
+  "name": "G2000_s2",
+  "n_rules": 2000,
+  "seed": 2,
+  "collective_true": 123,
+  "sha12": "f51bdb4e401f"
+ },
+ {
+  "name": "G2000_s3",
+  "n_rules": 2000,
+  "seed": 3,
+  "collective_true": 111,
+  "sha12": "b7bb57d7e38c"
+ },
+ {
+  "name": "G2000_s4",
+  "n_rules": 2000,
+  "seed": 4,
+  "collective_true": 106,
+  "sha12": "eacf81f328c6"
+ },
+ {
+  "name": "G5000_s1",
+  "n_rules": 5000,
+  "seed": 1,
+  "collective_true": 282,
+  "sha12": "03a7500ba3b5"
+ },
+ {
+  "name": "G5000_s2",
+  "n_rules": 5000,
+  "seed": 2,
+  "collective_true": 293,
+  "sha12": "a944473877f2"
+ },
+ {
+  "name": "G5000_s3",
+  "n_rules": 5000,
+  "seed": 3,
+  "collective_true": 298,
+  "sha12": "d1b533df3390"
+ },
+ {
+  "name": "G5000_s4",
+  "n_rules": 5000,
+  "seed": 4,
+  "collective_true": 279,
+  "sha12": "751dac9ae15d"
+ }
+]

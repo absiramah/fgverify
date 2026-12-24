@@ -1,4 +1,6 @@
-# Experiment protocol (E1, live traffic, E2, production policy)
+# Experiment protocol (E1, E2, production policy)
+
+> Status for the paper (release v1.1.0): E1 ran on an FG-30G with FortiOS 7.6.7 build 3704 and, for P1 only, on a FortiGate-VM with FortiOS 7.4.14 build 2949. The paper's E1 uses the policy-lookup REST call only; **no live traffic was sent**. Section 2 below is an optional procedure that was not run for the paper.
 
 Each step names the command, its outputs, and what to keep as evidence.
 Keep every output folder unchanged after a run. Its `manifest.json` holds the SHA-256 of each file.
@@ -14,7 +16,7 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
    * E1 acceptance criterion: 100 % agreement (decision and policy ID) on exactly modelled flows; every disagreement is explained;
    * at least 10,000 probes per platform.
 
-## 1. E1 on each platform (FG-30G with FortiOS 8.0.0; FortiGate-VM with a second release)
+## 1. E1 on each platform (FG-30G with FortiOS 7.6.7; FortiGate-VM with FortiOS 7.4.14)
 
 1. **Lab only.**
    * Back up the unit's configuration (`execute backup config ...`).
@@ -45,7 +47,7 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
    * Write the cause in the `cause` column. Keep the screenshots.
 10. **Table I.** `fgverify e1-table FG-30G=results/e1_FG-30G_summary.json VM=results/e1_VM_summary.json`.
 
-## 2. Live traffic (FG-30G)
+## 2. Live traffic (optional; not run for the paper)
 
 1. Enable logging on every policy (`set logtraffic all`) and on the implicit deny (`config log setting` / `set fwpolicy-implicit-log enable`).
 2. Two test hosts, one on LAN and one on DMZ (for example 10.10.0.5 and 172.20.1.9). Note each host's address. Flows that would stay on the host's own segment are never generated, since they never cross the firewall.
@@ -75,7 +77,6 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
 | Paper item | Source |
 |---|---|
 | Table I, E1 text, abstract (E1) | `results/e1_<platform>_summary.json`, `e1-table` |
-| Live-traffic figures | `results/live_summary.json` |
 | Table II, collective counts, agreement | `e2-table` |
 | Fig. 2, times, memory | `e2-figure`, `e2-summary` |
 | Production numbers | `results/production/production_summary.json` |

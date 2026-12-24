@@ -1,0 +1,95 @@
+{
+ "1": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [
+   "downward_redundancy"
+  ],
+  "pairwise_covered": false
+ },
+ "2": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [
+   "downward_redundancy"
+  ],
+  "pairwise_covered": false
+ },
+ "3": {
+  "exact": "exact",
+  "covered": true,
+  "collective": true,
+  "labels": [
+   "upward_redundancy"
+  ],
+  "pairwise_covered": false
+ },
+ "4": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [],
+  "pairwise_covered": false
+ },
+ "5": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [],
+  "pairwise_covered": false
+ },
+ "6": {
+  "exact": "exact",
+  "covered": true,
+  "collective": true,
+  "labels": [
+   "generalisation",
+   "shadowing"
+  ],
+  "pairwise_covered": false
+ },
+ "7": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [
+   "downward_redundancy"
+  ],
+  "pairwise_covered": false
+ },
+ "8": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [],
+  "pairwise_covered": false
+ },
+ "9": {
+  "exact": "exact",
+  "covered": true,
+  "collective": true,
+  "labels": [
+   "generalisation",
+   "shadowing"
+  ],
+  "pairwise_covered": false
+ },
+ "10": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [
+   "downward_redundancy"
+  ],
+  "pairwise_covered": false
+ },
+ "11": {
+  "exact": "exact",
+  "covered": false,
+  "collective": null,
+  "labels": [],
+  "pairwise_covered": false
+ }
+}

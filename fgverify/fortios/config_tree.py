@@ -47,14 +47,47 @@ def _tokens(line: str) -> List[str]:
         raise ConfigSyntaxError(f"cannot tokenise line: {line!r}: {exc}") from exc
 
 
+def _open_quote(s: str, inside: bool) -> bool:
+    """Return whether a double-quoted string is still open after scanning s."""
+    esc = False
+    for ch in s:
+        if esc:
+            esc = False
+        elif ch == "\\":
+            esc = True
+        elif ch == '"':
+            inside = not inside
+    return inside
+
+
+def _statements(text: str) -> List[str]:
+    """Split the text into statements.  A quoted value may span several lines (replacement
+    messages in a full configuration hold whole HTML pages), so physical lines are joined
+    while a double quote is open; comment and blank lines count only outside a value."""
+    out: List[str] = []
+    buf: List[str] = []
+    inside = False
+    for raw in text.splitlines():
+        if not inside:
+            s = raw.strip()
+            if not s or s.startswith("#"):
+                continue
+            buf = [s]
+            inside = _open_quote(s, False)
+        else:
+            buf.append(raw)
+            inside = _open_quote(raw, True)
+        if not inside:
+            out.append("\n".join(buf))
+            buf = []
+    if inside:
+        raise ConfigSyntaxError("unterminated quoted value at end of input")
+    return out
+
+
 def parse(text: str) -> Block:
     """Parse configuration text into a :class:`Block` tree."""
-    lines = []
-    for raw in text.splitlines():
-        s = raw.strip()
-        if not s or s.startswith("#"):
-            continue
-        lines.append(s)
+    lines = _statements(text)
     root = Block()
     stack: List[Tuple[str, Block]] = [("root", root)]  # (kind, block): kind in root/config/edit
     for lineno, s in enumerate(lines, 1):

@@ -130,3 +130,45 @@ end
     assert P.decide(other) == ("deny", "1", True)
     res = {r.policy_id: r for r in effective.detect(P).rules}
     assert not res["2"].labels or res["2"].type_undecided    # never reported shadowed by policy 1
+
+
+def test_match_vip_deny_outer_covers_vip_on_any_egress():
+    """A deny rule with match-vip may match VIP traffic after DNAT on any egress interface."""
+    from fgverify.fortios.objects import load_policy
+    from fgverify.boxes import boxset_contains_point
+    import ipaddress
+    cfg = """
+config system interface
+    edit "wan"
+    next
+    edit "lan1"
+    next
+    edit "guest"
+    next
+end
+config firewall vip
+    edit "v1"
+        set extip 192.0.2.10
+        set mappedip "10.0.0.10"
+        set extintf "wan"
+    next
+end
+config firewall policy
+    edit 5
+        set srcintf "guest"
+        set dstintf "lan1"
+        set srcaddr "all"
+        set dstaddr "all"
+        set action deny
+        set schedule "always"
+        set service "ALL"
+        set match-vip enable
+    next
+end
+"""
+    pol = load_policy(cfg)
+    r = pol.rules[0]
+    f = (pol.iface_index("guest"), pol.iface_index("wan"), int(ipaddress.ip_address("10.9.9.9")),
+         int(ipaddress.ip_address("192.0.2.10")), 6 * 65536 + 443)
+    assert boxset_contains_point(r.outer, f)
+    assert not boxset_contains_point(r.inner, f)

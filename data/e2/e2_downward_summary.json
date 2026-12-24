@@ -1,0 +1,58 @@
+{
+  "runs": 210,
+  "rules": 282000,
+  "compared": 273745,
+  "opaque": 7158,
+  "undecided": 1097,
+  "pairwise": {
+    "shadowing": {
+      "tp": 8208,
+      "fp": 0,
+      "fn": 8396
+    },
+    "upward_redundancy": {
+      "tp": 8176,
+      "fp": 0,
+      "fn": 8438
+    },
+    "downward_redundancy": {
+      "tp": 33475,
+      "fp": 0,
+      "fn": 20546
+    },
+    "generalisation": {
+      "tp": 16646,
+      "fp": 0,
+      "fn": 0
+    },
+    "correlation": {
+      "tp": 8163,
+      "fp": 0,
+      "fn": 0
+    }
+  },
+  "multi_label_truth_rules": 16699,
+  "downward_fn_causes": {
+    "implicit_deny_only": 16521,
+    "later_rules_and_implicit_deny": 4025,
+    "several_later_rules": 0,
+    "other": 0
+  },
+  "downward_support_by_group": {
+    "collective_upward/deny": 8502,
+    "collective_upward/accept": 8374,
+    "downward/deny": 8242,
+    "collective_shadowing/deny": 4214,
+    "collective_shadowing/accept": 4182,
+    "generalisation/deny": 4175,
+    "correlation/deny": 4128,
+    "control/deny": 4097,
+    "downward/accept": 4082,
+    "upward/deny": 4025
+  },
+  "pairwise_with_implicit_deny_downward": {
+    "tp": 54021,
+    "fp": 8465,
+    "fn": 0
+  }
+}

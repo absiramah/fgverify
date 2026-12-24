@@ -1,0 +1,56 @@
+{
+ "batfish": "2026.08.27.3685",
+ "pybatfish": "2026.09.17.3748",
+ "input": "minimal FortiOS configs (make_min.py) from P1-P3 exports; opaque rules (non-VIP reasons) removed; VIP objects absent",
+ "per_policy": {
+  "P1": {
+   "rules": 31,
+   "exact": 31,
+   "fg_covered": 3,
+   "fg_collective": 0,
+   "bf_unreachable": 3,
+   "agree": 3,
+   "fg_only": [],
+   "bf_only": [],
+   "pairwise_shadow": [
+    "9026",
+    "9027",
+    "9028"
+   ]
+  },
+  "P2": {
+   "rules": 113,
+   "exact": 113,
+   "fg_covered": 11,
+   "fg_collective": 0,
+   "bf_unreachable": 11,
+   "agree": 11,
+   "fg_only": [],
+   "bf_only": [],
+   "pairwise_shadow": [
+    "2",
+    "30",
+    "42",
+    "47",
+    "49",
+    "91",
+    "95",
+    "131",
+    "153",
+    "162",
+    "181"
+   ]
+  },
+  "P3": {
+   "rules": 21,
+   "exact": 21,
+   "fg_covered": 0,
+   "fg_collective": 0,
+   "bf_unreachable": 0,
+   "agree": 0,
+   "fg_only": [],
+   "bf_only": [],
+   "pairwise_shadow": []
+  }
+ }
+}

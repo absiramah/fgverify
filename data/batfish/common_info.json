@@ -1,0 +1,172 @@
+{
+ "P1": {
+  "rules_total": 36,
+  "dropped_opaque": {
+   "9008": [
+    "fqdn",
+    "vip-destination"
+   ],
+   "9009": [
+    "schedule"
+   ],
+   "9010": [
+    "dstaddr-negate",
+    "vip-destination"
+   ],
+   "9011": [
+    "vip",
+    "vip-destination"
+   ],
+   "9012": [
+    "source-port",
+    "vip-destination"
+   ]
+  },
+  "dropped_vip_obj": {},
+  "kept": 31,
+  "kept_exact": 5,
+  "kept_vip_only": 26,
+  "kept_enabled": 31
+ },
+ "P2": {
+  "rules_total": 141,
+  "dropped_opaque": {
+   "1": [
+    "geography",
+    "vip-destination"
+   ],
+   "167": [
+    "geography",
+    "vip-destination"
+   ],
+   "151": [
+    "fqdn",
+    "vip-destination"
+   ],
+   "69": [
+    "identity"
+   ],
+   "184": [
+    "identity"
+   ],
+   "44": [
+    "identity"
+   ],
+   "63": [
+    "identity"
+   ],
+   "136": [
+    "schedule"
+   ],
+   "53": [
+    "schedule"
+   ],
+   "188": [
+    "vip",
+    "vip-destination"
+   ],
+   "23": [
+    "vip",
+    "vip-destination"
+   ],
+   "177": [
+    "vip",
+    "vip-destination"
+   ],
+   "185": [
+    "vip",
+    "vip-destination"
+   ],
+   "137": [
+    "vip",
+    "vip-destination"
+   ],
+   "9": [
+    "geography",
+    "vip",
+    "vip-destination"
+   ],
+   "41": [
+    "vip",
+    "vip-destination"
+   ],
+   "155": [
+    "fqdn",
+    "vip-destination"
+   ],
+   "72": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "180": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "161": [
+    "fqdn",
+    "vip-destination"
+   ],
+   "87": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "78": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "159": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "71": [
+    "identity",
+    "vip-destination"
+   ],
+   "84": [
+    "schedule",
+    "vip-destination"
+   ],
+   "51": [
+    "schedule",
+    "vip-destination"
+   ],
+   "152": [
+    "schedule",
+    "vip-destination"
+   ],
+   "174": [
+    "schedule",
+    "vip-destination"
+   ]
+  },
+  "dropped_vip_obj": {},
+  "kept": 113,
+  "kept_exact": 81,
+  "kept_vip_only": 32,
+  "kept_enabled": 113
+ },
+ "P3": {
+  "rules_total": 25,
+  "dropped_opaque": {
+   "7": [
+    "identity"
+   ],
+   "8": [
+    "identity"
+   ],
+   "19": [
+    "internet-service",
+    "vip-destination"
+   ],
+   "25": [
+    "internet-service",
+    "vip-destination"
+   ]
+  },
+  "dropped_vip_obj": {},
+  "kept": 21,
+  "kept_exact": 11,
+  "kept_vip_only": 10,
+  "kept_enabled": 21
+ }
+}

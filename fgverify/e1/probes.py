@@ -70,8 +70,31 @@ def _routed(policy: Policy, p: List[int]) -> Optional[List[int]]:
     return p
 
 
-def generate_probes(policy: Policy, n_min: int = 10_000, seed: int = 7) -> List[Probe]:
+def generate_probes(policy: Policy, n_min: int = 10_000, seed: int = 7,
+                    only_interfaces: Optional[Sequence[str]] = None) -> List[Probe]:
+    """Probes respect the device's routing in both directions: the egress interface is the
+    route of the destination, and the ingress interface is the route of the source, because
+    FortiOS drops a packet whose source is not routed back through its ingress interface
+    (reverse-path check; the policy lookup answers error_unknown_source_route).  With
+    only_interfaces, probes entering or leaving by any other interface are dropped, so that
+    interfaces whose link is down on the device (their connected routes are absent from its
+    routing table, though present in the configuration) are not tested."""
     rng = random.Random(seed)
+    only = set(only_interfaces) if only_interfaces else None
+    # Addresses that never occur as a real source or destination: 0.0.0.0/8, loopback,
+    # multicast and reserved space (224.0.0.0/3), and the network and broadcast addresses of
+    # every routed prefix.  The device does not look such flows up as ordinary traffic (the
+    # FG-30G pilot returned no policy for source 10.10.0.0 and destination 0.0.0.0), and the
+    # model does not represent address validity, so probes avoid them.
+    special = set()
+    for net, plen, _ifn in policy.routes:
+        if 0 < plen < 31:
+            special.add(net)
+            special.add(net + (1 << (32 - plen)) - 1)
+
+    def invalid_addr(x: int) -> bool:
+        top = x >> 24
+        return top == 0 or top == 127 or top >= 224 or x in special
     raw = []  # (kind, rule_id, point)
     for r in policy.rules:
         boxes = r.inner if r.inner else r.outer
@@ -159,6 +182,15 @@ def generate_probes(policy: Policy, n_min: int = 10_000, seed: int = 7) -> List[
             return
         p = _routed(policy, p)
         if p is None:
+            return
+        if invalid_addr(p[2]) or invalid_addr(p[3]):
+            return
+        if policy.routes:                       # reverse-path: ingress = route of the source
+            sif = policy.route(p[2])
+            if sif is None or sif not in policy.interfaces:
+                return
+            p[0] = policy.interfaces.index(sif)
+        if only is not None and (policy.interfaces[p[0]] not in only or policy.interfaces[p[1]] not in only):
             return
         key = tuple(p)
         if key in seen:

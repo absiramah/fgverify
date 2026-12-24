@@ -278,6 +278,10 @@ def _resolve_policy(res: "Resolver", pid: str, b: Block) -> dict:
         di, f2 = res.interfaces_of(b.get("dstintf") or [])
         feats |= f1 | f2
         dims_inner, dims_outer = [], []
+        uses_vip = False
+        # a policy may also carry IPv6 addresses (FortiOS 6.4+); their matching is not modeled
+        if any(x and x.lower() != "none" for key in ("srcaddr6", "dstaddr6") for x in (b.get(key) or [])):
+            feats.add("ipv6")
         # addresses (union of members)
         for key, neg in (("srcaddr", "srcaddr-negate"), ("dstaddr", "dstaddr-negate")):
             inner: List[Interval] = []
@@ -288,6 +292,8 @@ def _resolve_policy(res: "Resolver", pid: str, b: Block) -> dict:
                 outer += r.outer
                 feats |= r.features
                 reasons += [x for x in r.reasons if x not in reasons]
+                if key == "dstaddr" and "vip" in r.reasons:
+                    uses_vip = True
             if (b.first(neg) or "disable") == "enable":
                 reasons.append(f"{key}-negate")
                 inner, outer = [], list(FULL_ADDR)
@@ -332,7 +338,12 @@ def _resolve_policy(res: "Resolver", pid: str, b: Block) -> dict:
             conj = True
         if (b.first("nat") or "disable") == "enable":
             feats.add("snat")
-        return dict(pid=pid, name=b.first("name", "") or "", action=b.first("action", "deny") or "deny",
+        action = b.first("action", "deny") or "deny"
+        # Rules that can match traffic addressed to a VIP after destination NAT: rules that name a
+        # VIP and deny rules with match-vip enabled.  DNAT can change the egress interface, so in the
+        # (pre-NAT) flow space such a rule may match a VIP flow on any egress interface (eq. (5)).
+        vip_match = uses_vip or (action != "accept" and (b.first("match-vip") or "disable") == "enable")
+        return dict(pid=pid, name=b.first("name", "") or "", action=action, vip_match=vip_match,
                     si=si, di=di, src=dims_inner, src_o=dims_outer, s_in=normalise(s_in),
                     s_out=normalise(s_out), reasons=reasons, conj=conj, feats=feats)
 
@@ -403,6 +414,10 @@ def _finish(vdom_block: Block, res: "Resolver", pending, disabled, v6only, vdom)
             reasons += [m for m in global_mode if m not in reasons]
         if not reasons:
             outer = list(inner)
+        if vip_region and p.get("vip_match"):
+            extra = product([si, allif, p["src_o"][0], vip_ext, list(FULL_SERVICE)])
+            extra = [x for x in (box_intersect(bx, universe) for bx in extra) if x]
+            outer = outer + subtract_many(extra, outer)
         if vip_region and any(boxes_overlap(o, x) for o in outer for x in vip_region):
             inner = subtract_many(list(inner), vip_region)
             reasons.append("vip-destination")

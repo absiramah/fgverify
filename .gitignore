@@ -1,6 +1,6 @@
-workspace/
-results/
-.venv/
 __pycache__/
+*.pyc
 *.egg-info/
-.pytest_cache/
+results/
+.env
+*.token

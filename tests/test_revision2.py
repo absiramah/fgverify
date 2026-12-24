@@ -89,3 +89,96 @@ def test_ztna_and_device_conditions_are_identity():
                  '        set src-vendor-mac "1"\n'):
         r = _load(extra=line).rules[0]
         assert "identity" in r.opaque_reasons and r.inner == [], line
+
+
+def test_multiline_quoted_values_in_full_configuration():
+    """A full configuration holds replacement messages whose quoted HTML spans many lines,
+    including lines that start with '#'; the parser must keep them inside one value."""
+    from fgverify.fortios.config_tree import parse
+    text = ('config system replacemsg mail "email-block"\n'
+            '    set buffer "<!DOCTYPE html>\n<html>\n# not a comment\n<p class=\\"x\\">a</p>\n</html>"\n'
+            'end\n'
+            'config firewall policy\n    edit 1\n        set name "a b"\n    next\nend\n')
+    root = parse(text)
+    assert root.configs["firewall policy"].edits[0][1].first("name") == "a b"
+    buf = next(b for k, b in root.configs.items() if k.startswith("system replacemsg")).first("buffer")
+    assert buf.startswith("<!DOCTYPE html>") and "# not a comment" in buf
+
+
+def test_probes_respect_reverse_path_and_avoid_invalid_addresses():
+    """FG-30G pilot: the device answers error_unknown_source_route when the source is not
+    routed back through the ingress interface, and no policy for network addresses or 0.0.0.0."""
+    from fgverify.e1.testpolicy import build
+    from fgverify.e1.probes import generate_probes
+    from fgverify.fortios import load_policy
+    text = build(["wan", "lan1", "lan2"], gateway="192.0.2.1", set_interface_ips=True)
+    P = load_policy(text)
+    probes = generate_probes(P, 3000, only_interfaces=["wan", "lan1", "lan2"])
+    ip = lambda s: sum(int(x) << k for x, k in zip(s.split("."), (24, 16, 8, 0)))
+    for p in probes:
+        assert P.route(ip(p.src)) == p.srcintf and P.route(ip(p.dst)) == p.dstintf
+        for a in (p.src, p.dst):
+            top = int(a.split(".")[0])
+            assert top not in (0, 127) and top < 224 and a not in ("10.10.0.0", "10.10.255.255", "172.20.0.0", "172.20.255.255")
+
+
+def test_e1_adapt_designed_policy():
+    """e1-adapt: parent interface renamed, WAN/admin/DHCP dropped, default deny made explicit, groups local."""
+    from fgverify.e1.adapt import adapt
+    from fgverify.fortios.config_tree import parse
+    src = '''#config-version=FGT30G-7.6.7
+config system admin
+    edit "admin"
+        set password secret
+    next
+end
+config system interface
+    edit "wan"
+        set mode dhcp
+    next
+    edit "lan"
+        set ip 10.10.1.1 255.255.255.0
+        set allowaccess ping https fabric
+    next
+    edit "STAFF"
+        set vdom "root"
+        set ip 10.10.20.1 255.255.255.0
+        set interface "lan"
+        set vlanid 20
+    next
+end
+config user group
+    edit "G1"
+        set group-type fsso-service
+        set member "CN=X"
+    next
+end
+config firewall policy
+    edit 1
+        set srcintf "lan" "STAFF"
+        set dstintf "wan"
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+        set groups "G1"
+    next
+    edit 2
+        set srcintf "STAFF"
+        set dstintf "wan"
+        set action accept
+        set srcaddr "all"
+        set dstaddr "all"
+        set schedule "always"
+        set service "ALL"
+    next
+end
+'''
+    out = adapt(src, drop_policies=[1, 9001])
+    parse(out)
+    assert "secret" not in out and "#" not in out and "fabric" not in out
+    assert 'edit "wan"' not in out and 'set interface "lan1"' in out
+    assert '"lan"' not in out and 'set srcintf "lan1" "STAFF"' in out
+    assert out.count("set action deny") == 1 and "delete 9001" in out
+    assert out.index("config user group") < out.rindex("config firewall policy")
+    assert 'set member "fgv-lab-user"' in out

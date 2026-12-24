@@ -1,0 +1,189 @@
+{
+  "answered": 9999,
+  "missing": 1,
+  "exact": {
+    "n": 5778,
+    "agree": 5778,
+    "rate": 1.0,
+    "ci95": [
+      0.9993617684061702,
+      1.0
+    ],
+    "id_agree": 5778
+  },
+  "opaque": {
+    "n": 4221,
+    "agree": 3872,
+    "rate": 0.9173181710495143,
+    "ci95": [
+      0.9085996537557056,
+      0.9254538427973543
+    ],
+    "id_agree": 3630
+  },
+  "all": {
+    "n": 9999,
+    "agree": 9650,
+    "rate": 0.965096509650965,
+    "ci95": [
+      0.9613109779470365,
+      0.9686078999939438
+    ],
+    "id_agree": 9408
+  },
+  "per_feature": {
+    "IPv4 subnet objects": {
+      "n": 3854,
+      "agree": 3854,
+      "rate": 1.0,
+      "ci95": [
+        0.999043301868039,
+        1.0
+      ],
+      "id_agree": 3854
+    },
+    "IPv4 range objects": {
+      "n": 76,
+      "agree": 76,
+      "rate": 1.0,
+      "ci95": [
+        0.9526212461330692,
+        1.0
+      ],
+      "id_agree": 76
+    },
+    "Nested address groups": {
+      "n": 153,
+      "agree": 153,
+      "rate": 1.0,
+      "ci95": [
+        0.9761780087065645,
+        1.0
+      ],
+      "id_agree": 153
+    },
+    "TCP services, port ranges": {
+      "n": 1629,
+      "agree": 1629,
+      "rate": 1.0,
+      "ci95": [
+        0.9977380565615821,
+        1.0
+      ],
+      "id_agree": 1629
+    },
+    "UDP services, port ranges": {
+      "n": 841,
+      "agree": 841,
+      "rate": 1.0,
+      "ci95": [
+        0.9956233043978199,
+        1.0
+      ],
+      "id_agree": 841
+    },
+    "ICMP type/code": {
+      "n": 185,
+      "agree": 185,
+      "rate": 1.0,
+      "ci95": [
+        0.9802575958578156,
+        1.0
+      ],
+      "id_agree": 185
+    },
+    "Service groups": {
+      "n": 796,
+      "agree": 796,
+      "rate": 1.0,
+      "ci95": [
+        0.9953764509925708,
+        1.0
+      ],
+      "id_agree": 796
+    },
+    "Interfaces and zones": {
+      "n": 3386,
+      "agree": 3386,
+      "rate": 1.0,
+      "ci95": [
+        0.9989111427177134,
+        1.0
+      ],
+      "id_agree": 3386
+    },
+    "Implicit deny": {
+      "n": 1924,
+      "agree": 1924,
+      "rate": 1.0,
+      "ci95": [
+        0.9980845398262363,
+        1.0
+      ],
+      "id_agree": 1924
+    },
+    "Interface-pair variations": {
+      "n": 0,
+      "agree": 0,
+      "rate": NaN,
+      "ci95": [
+        NaN,
+        NaN
+      ],
+      "id_agree": 0
+    },
+    "Disabled policies (skipped)": {
+      "n": 77,
+      "agree": 77,
+      "rate": 1.0,
+      "ci95": [
+        0.9532219318395959,
+        1.0
+      ],
+      "id_agree": 77
+    },
+    "Order-sensitive (>= 2 matching rules)": {
+      "n": 2010,
+      "agree": 2010,
+      "rate": 1.0,
+      "ci95": [
+        0.9981664196561044,
+        1.0
+      ],
+      "id_agree": 2010
+    }
+  },
+  "decision_disagreements": 0,
+  "id_disagreements": 0,
+  "probe_categories": {
+    "interior": 716,
+    "edge-in": 1839,
+    "edge-out": 4229,
+    "corner": 375,
+    "disabled": 135,
+    "random": 2706
+  },
+  "random_stratum": {
+    "n": 1742,
+    "agree": 1742,
+    "rate": 1.0,
+    "ci95": [
+      0.9978846289307475,
+      1.0
+    ],
+    "id_agree": 1742
+  },
+  "acceptance_met": true,
+  "setup": {
+    "vdom": "root",
+    "policies_enabled": 141,
+    "policies_disabled": 10,
+    "exact_rules": 83,
+    "rules_bounded_only_at_vip": 30,
+    "interfaces": 18,
+    "routes": 14,
+    "config_sha256": "f134397562acec99d0211a2d95ba588c0eb6fbdca58abf35cc0ac75694aeed33",
+    "probes": 10000
+  },
+  "n_disagreements": 0
+}

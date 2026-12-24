@@ -195,7 +195,9 @@ set "CONF=%CONF:"=%"
 if not exist "%CONF%" ( echo File not found. & goto done )
 set /p "PLAT=Platform name (e.g. FG-30G or VM): "
 if not defined PLAT ( echo A platform name is needed. & goto done )
-%FGV% e1-probes "%CONF%" --n 10000 --out "results\probes_%PLAT%.csv"
+set "UPIF=wan lan1 lan2"
+set /p "UPIF=Interfaces whose link is up (WAN LAN DMZ) [wan lan1 lan2]: "
+%FGV% e1-probes "%CONF%" --n 10000 --only-interfaces %UPIF% --out "results\probes_%PLAT%.csv"
 goto done
 
 :t_e1lookup

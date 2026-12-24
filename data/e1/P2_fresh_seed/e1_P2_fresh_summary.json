@@ -1,0 +1,20 @@
+{
+ "seed": 20261217,
+ "probes": 9986,
+ "answered": 9986,
+ "exact": 5652,
+ "exact_agree": 5652,
+ "exact_ci95_low": 0.99932,
+ "opaque": 4334,
+ "opaque_id_agree": 3775,
+ "opaque_within_bounds": 4334,
+ "all_within_bounds": 9986,
+ "all_ci95_low": 0.99962,
+ "vip_probes": 238,
+ "vip_within": 238,
+ "vip_guest": 18,
+ "vip_guest_answers": {
+  "96": 7,
+  "79": 11
+ }
+}

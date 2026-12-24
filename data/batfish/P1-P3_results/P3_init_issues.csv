@@ -1,0 +1,4 @@
+Nodes,Source_Lines,Type,Details,Line_Text,Parser_Context
+['p3'],,Convert warning (redflag),Addresses of type INTERFACE_SUBNET are unsupported and will be considered unmatchable.,,
+['p3'],,Convert warning (redflag),Addresses of type FQDN are unsupported and will be considered unmatchable.,,
+['p3'],,Convert warning (redflag),Addresses of type DYNAMIC are unsupported and will be considered unmatchable.,,

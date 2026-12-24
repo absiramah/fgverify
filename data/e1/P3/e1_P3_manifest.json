@@ -1,0 +1,45 @@
+{
+  "tool": "fgverify",
+  "version": "1.0.0",
+  "git_commit": null,
+  "time_utc": "2026-12-11T20:11:26Z",
+  "python": "3.10.5 (tags/v3.10.5:f377153, Jun  6 2022, 16:14:13) [MSC v.1929 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "machine": "AMD64",
+  "processor": "Intel64 Family 6 Model 166 Stepping 1, GenuineIntel",
+  "cpu_count": 8,
+  "packages": {
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9"
+  },
+  "argv": [
+    "C:\\Users\\absi_ramah\\Desktop\\\u0627\u0644\u0648\u0631\u0642\u0647 \u0627\u0644\u0628\u062d\u062a\u064a\u0647 IEEE\\fgverify\\fgverify\\fgverify\\__main__.py",
+    "e1-compare",
+    "results\\P3_export.conf",
+    "--probes",
+    "results\\probes_FG-30G-P3.csv",
+    "--answers",
+    "results\\answers_FG-30G-P3.jsonl",
+    "--platform",
+    "FG-30G-P3",
+    "--out-prefix",
+    "results\\e1"
+  ],
+  "params": {
+    "cmd": "e1-compare",
+    "config": "results\\P3_export.conf",
+    "vdom": null,
+    "probes": "results\\probes_FG-30G-P3.csv",
+    "answers": "results\\answers_FG-30G-P3.jsonl",
+    "platform": "FG-30G-P3",
+    "out_prefix": "results\\e1",
+    "fn": "<function cmd_e1_compare at 0x000001BA4D1C7640>"
+  },
+  "files": {
+    "results\\P3_export.conf": "8b6fcfef41ba7a68a8768a0c212b0fc0839b8903c7d3b7c0f36693ea5fa4eaf6",
+    "results\\probes_FG-30G-P3.csv": "b96bdf40b649f2acad978f0becf34528fd1ff40a9ab6ea18dc9a8cace45f6bce",
+    "results\\answers_FG-30G-P3.jsonl": "c2fdbe6749f0dbda2f94bb9e3fdf682bbd83e94f48cc9d7036c2063ec217fd9c",
+    "results\\e1_FG-30G-P3_summary.json": "7e5bcda659034bd40e224ab534378541896a92a3ca712b600b2d51aa8bb0b99d"
+  }
+}

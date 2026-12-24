@@ -79,17 +79,43 @@ def cmd_enumcheck(args):
         sys.exit(1)
 
 
+def cmd_interpcheck(args):
+    from .detect.interpret import run
+    st = run(args.policies, args.seed, exhaustive_only=args.exhaustive)
+    out = {k: v for k, v in st.__dict__.items() if k != "violations"}
+    out["violations"] = len(st.violations)
+    print(json.dumps(out, indent=2))
+    if st.violations:
+        print("VIOLATIONS (first 50):", json.dumps(st.violations[:50], indent=1))
+        sys.exit(1)
+
+
 # ------------------------------------------------------------------ E1
 def cmd_e1_testpolicy(args):
     from .e1.testpolicy import build
-    open(args.out, "w", encoding="utf-8").write(build(args.interfaces, args.seed, gateway=args.gateway, set_interface_ips=args.set_interface_ips))
+    text = build(args.interfaces, args.seed, gateway=args.gateway, set_interface_ips=args.set_interface_ips)
+    # The FortiGate script runner rejects a file whose lines start with '#' ("Configuration file error"),
+    # so the notes go to the console and the file holds CLI commands only.
+    notes = [l for l in text.splitlines() if l.startswith("#")]
+    cli = "\n".join(l for l in text.splitlines() if not l.startswith("#")) + "\n"
+    open(args.out, "w", encoding="utf-8", newline="\n").write(cli)
+    for l in notes:
+        print(l)
     print(args.out)
+
+
+def cmd_e1_adapt(args):
+    from .e1.adapt import adapt, parse_ids
+    txt = adapt(_read(args.config), parent=args.parent, lab_port=args.lab_port,
+                drop_policies=parse_ids(args.drop_policies or []))
+    open(args.out, "w", encoding="utf-8", newline="\n").write(txt)
+    print(f"wrote {args.out} ({txt.count(chr(10))} lines); load it on the LAB unit only, after a backup")
 
 
 def cmd_e1_probes(args):
     from .e1.probes import generate_probes, write_probes
     P = _policy(args)
-    probes = generate_probes(P, args.n, args.seed)
+    probes = generate_probes(P, args.n, args.seed, only_interfaces=args.only_interfaces)
     write_probes(probes, args.out)
     ex = sum(p.deciding_exact for p in probes)
     print(f"{len(probes)} probes ({ex} decided by exactly modelled rules) -> {args.out}")
@@ -107,6 +133,19 @@ def cmd_e1_lookup(args):
     print(f"{n} new answers appended to {args.out}")
     if args.pilot:
         print("Pilot done: open the file and check that 'policy_id' is filled for every answer.")
+
+
+def cmd_e1_boundscheck(args):
+    from .e1.bounds import check, write_outside
+    from .e1.compare import load_answers
+    from .e1.probes import read_probes
+    P = _policy(args)
+    res = check(P, read_probes(args.probes), load_answers(args.answers, args.platform))
+    print(f"model predictions not reproduced: {res['mismatched_predictions']} (must be 0)")
+    for k, v in sorted(res["counts"].items()):
+        print(f"  {k}: {v}")
+    write_outside(res["outside"], args.out)
+    print(f"answers outside the bounds: {len(res['outside'])} -> {args.out}")
 
 
 def cmd_e1_cli(args):
@@ -451,15 +490,22 @@ def main(argv: List[str] = None):
     p.add_argument("--policies", type=int, default=500); p.add_argument("--rules", type=int, default=8)
     p.add_argument("--seed", type=int, default=1000)
     p.add_argument("--save-dir", default=None, help="write each reduced policy and its enumerated labels as JSON here")
+    p = add("interpcheck", cmd_interpcheck, "check the effective-region detector under every admissible interpretation of opaque rules")
+    p.add_argument("--policies", type=int, default=1000); p.add_argument("--seed", type=int, default=11)
+    p.add_argument("--exhaustive", action="store_true", help="only policies whose interpretations can all be enumerated")
 
     p = add("e1-testpolicy", cmd_e1_testpolicy, "write the E1 test policy (CLI) for the lab unit")
     p.add_argument("--interfaces", nargs="+", default=["port1", "port2", "port3"], help="WAN LAN DMZ"); p.add_argument("--seed", type=int, default=3)
     p.add_argument("--gateway", help="next hop of the default route via the WAN interface (lab network)")
     p.add_argument("--set-interface-ips", action="store_true", help="also set LAN/DMZ interface addresses (10.10.0.1/16, 172.20.0.1/16)")
     p.add_argument("--out", default="e1_test_policy.conf")
+    p = add("e1-adapt", cmd_e1_adapt, "turn a designed configuration into a CLI script for the lab unit")
+    p.add_argument("config"); p.add_argument("--parent", default="lan"); p.add_argument("--lab-port", default="lan1")
+    p.add_argument("--drop-policies", nargs="*", help="policy IDs to delete first, e.g. 1 9001-9036"); p.add_argument("--out", required=True)
     p = add("e1-probes", cmd_e1_probes, "generate probe flows from the device's configuration export")
     p.add_argument("config"); p.add_argument("--vdom"); p.add_argument("--n", type=int, default=10_000)
     p.add_argument("--seed", type=int, default=7); p.add_argument("--out", default="probes.csv")
+    p.add_argument("--only-interfaces", nargs="+", help="interfaces whose link is up on the device (e.g. wan lan1 lan2)")
     p = add("e1-lookup", cmd_e1_lookup, "query the device's policy lookup through the REST API")
     p.add_argument("--probes", required=True); p.add_argument("--host", required=True)
     p.add_argument("--platform", required=True); p.add_argument("--out", default="answers.jsonl")
@@ -467,6 +513,10 @@ def main(argv: List[str] = None):
     p.add_argument("--insecure", action="store_true", help="accept a self-signed certificate (lab only)")
     p.add_argument("--cafile"); p.add_argument("--delay", type=float, default=0.05)
     p.add_argument("--pilot", action="store_true", help="first 100 probes only")
+    p = add("e1-boundscheck", cmd_e1_boundscheck, "check every device answer against the model's bounds")
+    p.add_argument("config"); p.add_argument("--vdom"); p.add_argument("--probes", required=True)
+    p.add_argument("--answers", required=True); p.add_argument("--platform", required=True)
+    p.add_argument("--out", default="bounds_outside.csv")
     p = add("e1-cli", cmd_e1_cli, "write CLI lookup commands, or parse a saved SSH session")
     p.add_argument("--probes", required=True); p.add_argument("--out", required=True)
     p.add_argument("--session-log"); p.add_argument("--platform", default="device")

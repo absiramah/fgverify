@@ -1,0 +1,34 @@
+{
+ "pybatfish": "2026.09.17.3748",
+ "python": "3.10.5 (tags/v3.10.5:f377153, Jun  6 2022, 16:14:13) [MSC v.1929 64 bit (AMD64)]",
+ "components": {
+  "Batfish": "2026.08.27.3685",
+  "api_version": "0.0.0"
+ },
+ "summary": {
+  "P1": {
+   "parse_status": 1,
+   "init_issues": 3,
+   "parse_warnings": 0,
+   "filter_line_reachability": 99,
+   "node_properties": 1,
+   "interface_properties": 10
+  },
+  "P2": {
+   "parse_status": 1,
+   "init_issues": 4,
+   "parse_warnings": 0,
+   "filter_line_reachability": 236,
+   "node_properties": 1,
+   "interface_properties": 18
+  },
+  "P3": {
+   "parse_status": 1,
+   "init_issues": 3,
+   "parse_warnings": 0,
+   "filter_line_reachability": 273,
+   "node_properties": 1,
+   "interface_properties": 17
+  }
+ }
+}
