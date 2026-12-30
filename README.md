@@ -4,7 +4,7 @@ A verified, evidence-driven model of FortiGate (FortiOS) IPv4 firewall policies:
 formal model, exact anomaly classification, synthetic policy generation with known
 labels, and the tooling for the two experiments of the paper:
 
-* **E1**: validating the model against a FortiGate 30G and a FortiGate-VM, plus a live-traffic check.
+* **E1**: validating the model against a FortiGate 30G and a FortiGate-VM by the policy-lookup REST call (an optional live-traffic check exists but was not used in the paper).
 * **E2**: comparing exact detection by effective regions with pairwise detection and with an atomic-predicate baseline.
 
 Raw experiment data for every number in the paper (sanitized): [`data/README.md`](data/README.md).
@@ -18,18 +18,18 @@ Arabic guide: [`docs/GUIDE_AR.md`](docs/GUIDE_AR.md). Step-by-step experiment pr
 | Paper section | Module | What it implements |
 |---|---|---|
 | III-A Flows and match sets | `fgverify/model.py`, `fortios/objects.py` | Flow space `I×I×A×A×V`; objects resolved to integer intervals; rule match set `B_k` as disjoint 5-D boxes |
-| III-B Behaviour | `model.Policy.decide` | First match in list order (not ID order), implicit deny, disabled rules skipped |
-| III-C Exact and opaque features | `fortios/objects.py` | Opaque rules get inner/outer sets; never removed or merged |
-| IV-A/B Effective regions | `detect/effective.py` | `E_k = B_k \ (B_1 ∪ … ∪ B_{k-1})`, five anomaly types, 100,000-box limit → *unresolved* |
-| IV-C Collective coverage | `detect/effective.py`, `detect/pairwise.py` | Collectively covered rules; pairwise baseline (Prop. 2) |
-| IV-D Atomic-predicate baseline | `detect/atomic.py` | Global partition into atoms; same labels, different cost |
-| V-B Correctness check | `detect/enumerate.py` | Exhaustive enumeration on reduced universes; coordinate-compressed oracle |
-| V-B Policies | `generator.py` | Synthetic policies as real FortiOS configuration text, with reference labels |
-| V-A E1 | `e1/` | Test policy, probe flows, REST/CLI lookup, comparison, live traffic |
-| V-B E2 | `e2/runner.py` | Sizes × seeds × detectors in isolated processes; time, memory, P/R |
-| V-B Production policy | `anonymise.py`, `production` command | Prefix-preserving anonymisation; detection on one real policy |
-| V-C Environment | `manifest.py` | Versions, parameters, SHA-256 of inputs and outputs |
-| VI Results | `stats.py`, `report/figures.py`, `e1-table`, `e2-table` | Clopper–Pearson, exact Wilcoxon, bootstrap; Table I, Table II, Fig. 2 |
+| III-B Behavior | `model.Policy.decide` | First match in list order (not ID order), implicit deny, disabled rules skipped |
+| III-C, III-D Exact and opaque features, bounds | `fortios/objects.py` | Opaque rules get inner/outer sets `B_k⁻ ⊆ B_k⁺`; never removed or merged; Table II |
+| IV-A, IV-B Effective regions, computation | `detect/effective.py` | `E_k = B_k \ (B_1 ∪ … ∪ B_{k-1})`, anomaly types, box limit L = 100,000 → *unresolved* (Algorithm 1) |
+| IV-C Formal correctness (Theorem 1) | `detect/effective.py` | Candidate/guaranteed/uncertain regions; *undecided* labels |
+| IV-D Collective coverage | `detect/effective.py` | Rules covered by several earlier rules together |
+| IV-E Baselines | `detect/pairwise.py`, `detect/atomic.py` | Pairwise baseline; atomic-predicate baseline (same labels, different cost) |
+| V-A E1 | `e1/` | Test policies P1–P3, probe flows, REST/CLI lookup, comparison |
+| V-B E2 | `generator.py`, `e2/runner.py` | Generated policies as FortiOS configuration text with reference labels; sizes × seeds × detectors in isolated processes; time, memory, P/R |
+| V-C Model checks | `detect/enumerate.py`, `experiments/` | Brute-force and interpretation oracles, feature suite, ablation |
+| VI-E Organizational policies | `anonymise.py`, `production` command | Prefix-preserving anonymisation; detection on owner-held policies (not published) |
+| Environment | `manifest.py` | Versions, parameters, SHA-256 of inputs and outputs |
+| VI Results | `stats.py`, `e1-table`, `e2-table`, `report/figures.py` | Clopper–Pearson intervals (Table III), paired bootstrap; Tables III–VI. The runtime chart of `report/figures.py` is not in the paper |
 
 ### Anomaly classes (per rule)
 
@@ -67,8 +67,8 @@ pytest                                                  # 37 tests, about 10 s
 * **Policies:** the rules as the model sees them.
 * **Anomalies:** run the three detectors; counts, chart, timing, P/R against reference labels, per-rule labels, CSV export.
 * **Evidence & flow trace:** readable match set, effective region, witness flows, related rules, packet trace.
-* **E1:** test policy, probes, REST/CLI lookup, comparison, Table I, live traffic.
-* **E2:** enumeration check, runs, time/memory charts, Table II, Fig. 2.
+* **E1:** test policy, probes, REST/CLI lookup, comparison, E1 table (paper Table III), optional live traffic.
+* **E2:** enumeration check, runs, time/memory charts, cost tables (paper Tables IV–VI).
 * **Report:** checklist plus a downloadable HTML report.
 * **Jobs:** background tasks with live logs and cancel.
 * **Settings:** analysis limits and environment.
@@ -173,7 +173,7 @@ fgverify/
   stats.py            Clopper–Pearson, exact Wilcoxon, bootstrap
   anonymise.py        prefix-preserving anonymisation
   manifest.py         provenance
-  report/figures.py   Fig. 2
+  report/figures.py   runtime chart (not in the paper)
   gui/                local web interface (server, background worker, static pages)
 tests/                pytest suite
 examples/             sample configuration, E1 test policy

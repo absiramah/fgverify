@@ -1,6 +1,6 @@
 # Experiment protocol (E1, E2, production policy)
 
-> Status for the paper (release v1.1.0): E1 ran on an FG-30G with FortiOS 7.6.7 build 3704 and, for P1 only, on a FortiGate-VM with FortiOS 7.4.14 build 2949. The paper's E1 uses the policy-lookup REST call only; **no live traffic was sent**. Section 2 below is an optional procedure that was not run for the paper.
+> Status for the paper (release v1.1.1; code and data as in v1.1.0): E1 ran on an FG-30G with FortiOS 7.6.7 build 3704 and, for P1 only, on a FortiGate-VM with FortiOS 7.4.14 build 2949. The paper's E1 uses the policy-lookup REST call only; **no live traffic was sent**. Section 2 below is an optional procedure that was not run for the paper.
 
 Each step names the command, its outputs, and what to keep as evidence.
 Keep every output folder unchanged after a run. Its `manifest.json` holds the SHA-256 of each file.
@@ -45,7 +45,7 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
 9. **Disagreements.**
    * Replay each one by hand on the CLI (`diagnose firewall iprope lookup ...`).
    * Write the cause in the `cause` column. Keep the screenshots.
-10. **Table I.** `fgverify e1-table FG-30G=results/e1_FG-30G_summary.json VM=results/e1_VM_summary.json`.
+10. **Table III.** `fgverify e1-table FG-30G=results/e1_FG-30G_summary.json VM=results/e1_VM_summary.json`.
 
 ## 2. Live traffic (optional; not run for the paper)
 
@@ -62,8 +62,8 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
    * It runs every size × seed × detector in separate processes and writes `e2_runs.csv`, `e2_cross.jsonl`, the policies, their reference labels, the labels from each detector, and `manifest.json`.
    * The full grid takes hours because of the atomic-predicate baseline. Run it on an otherwise idle machine and record the hardware.
 2. `fgverify e2-summary e2_results` for per-size times, memory, and paired statistics.
-3. `fgverify e2-table e2_results` for Table II and the cross-detector agreement.
-4. `fgverify e2-figure e2_results --out fig2_runtime.pdf` for Fig. 2. Add `--lang ar` for Arabic axis labels.
+3. `fgverify e2-table e2_results` for Table IV and the cross-detector agreement.
+4. `fgverify e2-figure e2_results --out fig2_runtime.pdf` for a runtime chart (not in the paper; Tables V and VI give the numbers). Add `--lang ar` for Arabic axis labels.
 
 ## 4. Production policy
 
@@ -76,8 +76,8 @@ Keep every output folder unchanged after a run. Its `manifest.json` holds the SH
 
 | Paper item | Source |
 |---|---|
-| Table I, E1 text, abstract (E1) | `results/e1_<platform>_summary.json`, `e1-table` |
-| Table II, collective counts, agreement | `e2-table` |
-| Fig. 2, times, memory | `e2-figure`, `e2-summary` |
-| Production numbers | `results/production/production_summary.json` |
+| Table III, E1 text (Section VI-A), abstract (E1) | `results/e1_<platform>_summary.json`, `e1-table` |
+| Table IV, collective counts, agreement (Section VI-B) | `e2-table` |
+| Tables V and VI, times, memory (Section VI-C) | `e2-summary`; `e2-figure` draws a chart that is not in the paper |
+| Organizational and production counts (Section VI-E) | `results/production/production_summary.json` |
 | Environment section | `manifest.json` files |

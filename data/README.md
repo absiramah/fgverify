@@ -1,7 +1,6 @@
 # Experiment data
 
-These files back the numbers in the paper *A Formal Model of FortiGate IPv4 Policies
-Tested Against a Physical Device, and Exact Detection of Collective Rule Coverage*.
+These files back the numbers in the paper *A Bounded Formal Model of FortiOS IPv4 Policies With Robust Anomaly Labels, Evaluated on FortiGate Devices*.
 
 ## What was changed before publishing
 
